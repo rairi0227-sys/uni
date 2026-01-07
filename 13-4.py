@@ -4,10 +4,7 @@ def sold_count(count):
     if 5 <= count <= 10:
         return count - 5
     return 0
-
-
 sales = []
-
 with open("item.txt", "r", encoding="utf-8") as f:
     for line in f:
         line = line.strip()
@@ -17,10 +14,9 @@ with open("item.txt", "r", encoding="utf-8") as f:
         count = int(count_str)
         sold = sold_count(count)
         if sold > 0:
-            msg = f"{name}を {sold} 個売り払った"
-            print(msg)
-            sales.append(msg)
-
+            message = f"{name}を {sold} 個売り払った"
+            print(message)
+            sales.append(message)
 with open("sold.txt", "w", encoding="utf-8") as f:
-    for msg in sales:
-        f.write(msg + "\n")
+    for message in sales:
+        f.write(message + "\n")

@@ -3,7 +3,6 @@ class Vehicle:
         self.max_speed = max_speed
         self.mileage = mileage
 
-
 max_speed = int(input("最大速度を入力してください："))
 mileage = int(input("走行距離を入力してください："))
 
