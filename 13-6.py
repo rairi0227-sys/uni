@@ -6,7 +6,6 @@ class Vehicle:
     def fare(self):
         return 100
 
-
 max_speed = int(input("最大速度を入力してください："))
 mileage = int(input("走行距離を入力してください："))
 

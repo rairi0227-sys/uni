@@ -1,16 +1,13 @@
 import random
 
-
 def create_target():
-    # 1〜9の異なる数字4桁を生成
+    # 1〜9の異なる数字4桁を作成する
     return "".join(random.sample("123456789", 4))
-
 
 def count_hit_blow(guess, target):
     hit = sum(g == t for g, t in zip(guess, target))
     blow = sum(g in target for g in guess) - hit
     return hit, blow
-
 
 target = create_target()
 tries = 0

@@ -1,6 +1,5 @@
 import random
 
-
 def fizzbuzz_value(n):
     if n % 15 == 0:
         return "FizzBuzz"
@@ -10,17 +9,14 @@ def fizzbuzz_value(n):
         return "Buzz"
     return str(n)
 
-
-status = None  # "hero_win" or "hero_lost"
+status = None 
 win_printed = False
 
 for n in range(1, 31):
     expected = fizzbuzz_value(n)
 
     if n % 2 == 1:
-        # 女主人の番
         if random.random() < 0.25:
-            # わざと間違える
             said = str(n) if str(n) != expected else "Fizz"
         else:
             said = expected
@@ -34,7 +30,6 @@ for n in range(1, 31):
             win_printed = True
             break
     else:
-        # 勇者の番
         said = input("勇者：")
 
         if said != expected:

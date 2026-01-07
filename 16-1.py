@@ -1,21 +1,21 @@
-alphabet = "abcdefghijklmnopqrstuvwxyz .,-"
+chars = "abcdefghijklmnopqrstuvwxyz .,-"
 
-ciphertext = """qdq-gi.q-a ziatmxxitmdqibtqi-ustbi ri.qmoqrcxi.qbubu zir -ibtqi-qpqaai ripmymsqkir -ibtqi-qy dmxi ri.cnxuoi rruoumxakir -
+secret_text = """qdq-gi.q-a ziatmxxitmdqibtqi-ustbi ri.qmoqrcxi.qbubu zir -ibtqi-qpqaai ripmymsqkir -ibtqi-qy dmxi ri.cnxuoi rruoumxakir -
 ibtqiqzmobyqzbkii-q.qmxi -imyqzpyqzbi rixmeaki -puzmzoqai -i-qscxmbu
 zaimzpir -i btq-iymbbq-a;iz -iatmxximzgi.q-a zinqiuzimzgiemgipuaouyuzmbqpimsmuzabir -ia. za -uzsiacotiimi.qbubu zj"""
 
-def decode(text, shift):
-    decoded = []
-    for ch in text:
-        if ch in alphabet:
-            idx = alphabet.index(ch)
-            decoded.append(alphabet[(idx - shift) % len(alphabet)])
+def decrypt(data, offset):
+    result = []
+    for c in data:
+        if c in chars:
+            pos = chars.index(c)
+            result.append(chars[(pos - offset) % len(chars)])
         else:
-            decoded.append(ch)
-    return "".join(decoded)
+            result.append(c)
+    return "".join(result)
 
-for s in range(len(alphabet)):
-    plain = decode(ciphertext, s)
-    if "person" in plain:
-        print(plain)
+for k in range(len(chars)):
+    message = decrypt(secret_text, k)
+    if "person" in message:
+        print(message)
         break
